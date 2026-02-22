@@ -1,18 +1,22 @@
-// import { ComponentExample } from "@/components/component-example";
-import { BookCard } from './components/BookCard';
+import { BookList } from '@/components/BookList';
+import { useBooks } from './context/BooksContext';
+import { WishList } from './components/WishList';
 
 export function App() {
-  // return <ComponentExample />;
+  const { page } = useBooks();
+
   return (
-    <div className="h-screen max-w-7xl mx-auto sm:py-10">
-      <div className="flex gap-4">
-        <BookCard
-          id="hkjbdf"
-          title="Book 1"
-          authors={['Author 1']}
-          img="https://books.google.com/books/content?id=AAjjRgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api"
-          description="But what is the story behind what we see and read, and what are some little-known facts about the books, the films, the actors and the characters? This book contains 101 amazing facts which you most likely didn’t know!"
-        />
+    <div className="h-screen">
+      <div className="flex-row gap-4 lg:px-20">
+        {page === 'search' ? (
+          <div className="flex-1 overflow-auto">
+            <BookList />
+          </div>
+        ) : (
+          <div className="flex-1 overflow-auto">
+            <WishList />
+          </div>
+        )}
       </div>
     </div>
   );

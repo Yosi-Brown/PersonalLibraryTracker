@@ -4,9 +4,8 @@ import {
   CardTitle,
   CardDescription,
   CardFooter,
-} from './ui/card';
-import { Button } from './ui/button';
-import { PlusIcon } from 'lucide-react';
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -16,22 +15,12 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogCancel,
-  AlertDialogAction,
-} from './ui/alert-dialog';
+  // AlertDialogAction,
+} from '@/components/ui/alert-dialog';
 
-type Book = {
-  id: string;
-  title: string;
-  authors: string[];
-  img: string;
-  description: string;
-};
+import { useBooks, type Book } from '@/context/BooksContext';
+
 export function BookCard(book: Book) {
-  function addToLibrary(id: string) {
-    // TODO
-    console.log(id);
-  }
-  
   return (
     <Card className="relative w-full max-w-sm overflow-hidden pt-0">
       <div className="absolute inset-0 aspect-square opacity-50 mix-blend-color" />
@@ -46,30 +35,63 @@ export function BookCard(book: Book) {
         <CardDescription>Authors: {book.authors.join(', ')}</CardDescription>
       </CardHeader>
       <CardFooter className="flex justify-between">
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="outline">
-              <PlusIcon data-icon="inline-start" />
-              <span>Description</span>
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{book.title}</AlertDialogTitle>
-              <AlertDialogDescription>
-                {book.description}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Go Back</AlertDialogCancel>
-              <AlertDialogAction onClick={() => addToLibrary(book.id)}>
+        <AddOrRemoveButton book={book} />
+        {/* <Button
+          onClick={() => addBook(book)}
+          disabled={wishList.some((b) => b.id === book.id)}
+        >
+          Add to Wish List
+        </Button> */}
+        {book.description ? (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline" disabled={!book.description}>
+                <span>Book Detail</span>
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent size="sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle>{book.title}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {book.description}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Go Back</AlertDialogCancel>
+                {/* <AlertDialogAction
+                disabled={wishList.some((b) => b.id === book.id)}
+                onClick={() => addBook(book)}
+              >
                 Add to Library
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-        <Button onClick={() => addToLibrary(book.id)}>Add to Library</Button>
+              </AlertDialogAction> */}
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        ) : null}
       </CardFooter>
     </Card>
+  );
+}
+
+function AddOrRemoveButton({ book }: { book: Book }) {
+  const { addBook, removeBook, wishList, page } = useBooks();
+
+  const isInWishList = wishList.some((b) => b.id === book.id);
+  const isWishlistPage = page === 'wishlist';
+
+  // Search page
+  if (!isWishlistPage) {
+    return (
+      <Button onClick={() => addBook(book)} disabled={isInWishList}>
+        {isInWishList ? '✓ Saved' : 'Add to Wish List'}
+      </Button>
+    );
+  }
+
+  // Wishlist page
+  return (
+    <Button variant="destructive" onClick={() => removeBook(book.id)}>
+      Remove from Wish List
+    </Button>
   );
 }
