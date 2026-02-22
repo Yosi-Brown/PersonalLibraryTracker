@@ -15,12 +15,12 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogCancel,
-  // AlertDialogAction,
 } from '@/components/ui/alert-dialog';
+import { memo } from 'react';
 
 import { useBooks, type Book } from '@/context/BooksContext';
 
-export function BookCard(book: Book) {
+const BookCardComponent = (book: Book) => {
   return (
     <Card className="relative w-full max-w-sm overflow-hidden pt-0">
       <div className="absolute inset-0 aspect-square opacity-50 mix-blend-color" />
@@ -36,12 +36,6 @@ export function BookCard(book: Book) {
       </CardHeader>
       <CardFooter className="flex justify-between">
         <AddOrRemoveButton book={book} />
-        {/* <Button
-          onClick={() => addBook(book)}
-          disabled={wishList.some((b) => b.id === book.id)}
-        >
-          Add to Wish List
-        </Button> */}
         {book.description ? (
           <AlertDialog>
             <AlertDialogTrigger asChild>
@@ -58,12 +52,6 @@ export function BookCard(book: Book) {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Go Back</AlertDialogCancel>
-                {/* <AlertDialogAction
-                disabled={wishList.some((b) => b.id === book.id)}
-                onClick={() => addBook(book)}
-              >
-                Add to Library
-              </AlertDialogAction> */}
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -71,7 +59,9 @@ export function BookCard(book: Book) {
       </CardFooter>
     </Card>
   );
-}
+};
+
+export const BookCard = memo(BookCardComponent);
 
 function AddOrRemoveButton({ book }: { book: Book }) {
   const { addBook, removeBook, wishList, page } = useBooks();
