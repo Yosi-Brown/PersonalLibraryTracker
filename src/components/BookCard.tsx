@@ -19,6 +19,7 @@ import {
 import { memo } from 'react';
 
 import { useBooks, type Book } from '@/context/BooksContext';
+import { X } from 'lucide-react';
 
 const BookCardComponent = (book: Book) => {
   return (
@@ -43,8 +44,21 @@ const BookCardComponent = (book: Book) => {
                 <span>Book Detail</span>
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent size="sm">
+            <AlertDialogContent
+              size="sm"
+              className="max-h-[80vh] overflow-y-auto"
+            >
               <AlertDialogHeader>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute left-1 top-1 border-none shadow-none bg-transparent"
+                  asChild
+                >
+                  <AlertDialogCancel>
+                    <X className="h-4 w-4" />
+                  </AlertDialogCancel>
+                </Button>
                 <AlertDialogTitle>{book.title}</AlertDialogTitle>
                 <AlertDialogDescription>
                   {book.description}
