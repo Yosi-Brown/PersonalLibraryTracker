@@ -9,12 +9,17 @@ export function WishList() {
     return <LoadingSpinner />;
   }
   return (
-    <div className="flex flex-wrap gap-4">
-      {wishList.length === 0 ? (
-        <div className="text-gray-500">No books in your wishlist yet. Start by searching and adding some books!</div>
-      ) : (
-        wishList.map((book) => <BookCard key={book.id} {...book} />)
-      )}
+    <div className="w-full">
+      <div className="flex flex-wrap gap-6 py-4">
+        {wishList.length === 0 ? (
+          <div className="w-full py-8 text-center text-gray-500">
+            No books in your wishlist yet. Start by searching and adding some
+            books!
+          </div>
+        ) : (
+          wishList.map((book) => <BookCard key={book.id} {...book} />)
+        )}
+      </div>
     </div>
   );
 }

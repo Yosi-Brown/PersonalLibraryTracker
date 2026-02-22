@@ -6,8 +6,8 @@ export function App() {
   const { page } = useBooks();
 
   return (
-    <div className="h-screen">
-      <div className="flex-row gap-4 lg:px-20">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="flex flex-col gap-4 px-4 py-6 lg:px-20 lg:py-8">
         {page === 'search' ? (
           <div className="flex-1 overflow-auto">
             <BookList />
