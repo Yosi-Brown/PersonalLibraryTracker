@@ -22,23 +22,26 @@ A modern web application for searching books using the Google Books API and mana
 ### Installation
 
 1. **Clone the repository** (if applicable):
+
    ```bash
    git clone <repository-url>
    cd project
    ```
 
 2. **Set up environment variables**:
-   
+
    Copy `.env.example` to `.env.local`:
+
    ```bash
    cp .env.example .env.local
    ```
-   
+
    Then edit `.env.local` and add your Google Books API key:
+
    ```env
    VITE_GOOGLE_API_KEY=your_google_books_api_key_here
    ```
-   
+
    To get your Google Books API key:
    - Go to [Google Cloud Console](https://console.cloud.google.com)
    - Create a new project
@@ -49,6 +52,7 @@ A modern web application for searching books using the Google Books API and mana
 ### Development
 
 Start the development server:
+
 ```bash
 pnpm dev
 ```
@@ -58,6 +62,7 @@ The app will be available at `http://localhost:5173`
 ### Building for Production
 
 Build the project:
+
 ```bash
 pnpm build
 ```
@@ -65,16 +70,17 @@ pnpm build
 This generates optimized files in the `dist/` folder.
 
 Preview the production build:
+
 ```bash
 pnpm preview
 ```
 
 ### Available Scripts
 
-| Command | Purpose |
-|---------|---------|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Build for production |
+| Command        | Purpose                          |
+| -------------- | -------------------------------- |
+| `pnpm dev`     | Start development server         |
+| `pnpm build`   | Build for production             |
 | `pnpm preview` | Preview production build locally |
 
 ## 📁 Project Structure
@@ -155,16 +161,19 @@ export const API_CONFIG = {
 ## 🔍 Troubleshooting
 
 ### "API key not found" error
+
 - Make sure you created a `.env.local` file
 - Verify the `VITE_GOOGLE_API_KEY` environment variable is set correctly
 - Restart the dev server after adding the `.env.local` file
 
 ### Wishlist not persisting
+
 - Check that localStorage is enabled in your browser
 - Clear browser cache and try again
 - Check the browser's DevTools Console for errors
 
 ### Build fails with TypeScript errors
+
 - Run `pnpm build` to see detailed errors
 - Ensure all TypeScript types are correct
 - Check that all imports are valid
@@ -172,6 +181,7 @@ export const API_CONFIG = {
 ## 📱 Responsive Design
 
 The app is fully responsive:
+
 - **Mobile** (< 768px): Single column layout, optimized touch targets
 - **Tablet** (768px - 1024px): Two-column grid
 - **Desktop** (> 1024px): Multi-column grid with wider padding
@@ -181,18 +191,21 @@ The app is fully responsive:
 The app can be deployed to any static hosting service:
 
 ### Vercel (Recommended)
+
 ```bash
 npm i -g vercel
 vercel
 ```
 
 ### Netlify
+
 ```bash
 npm run build
 # Deploy the 'dist' folder to Netlify
 ```
 
 ### GitHub Pages
+
 1. Add to `vite.config.ts`: `base: '/repository-name/'`
 2. Run `pnpm build`
 3. Deploy the `dist` folder
@@ -207,6 +220,7 @@ npm run build
 ## 🐛 Reporting Issues
 
 If you find any bugs or issues:
+
 1. Check the browser console for error messages
 2. Clear cache and try again
 3. Verify your API key is correct
